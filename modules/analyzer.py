@@ -2,6 +2,8 @@ import math
 import re
 
 def calculate_entropy(password):
+    if not password:
+        return 0
     pool = 0
     if re.search(r"[a-z]", password): pool += 26
     if re.search(r"[A-Z]", password): pool += 26

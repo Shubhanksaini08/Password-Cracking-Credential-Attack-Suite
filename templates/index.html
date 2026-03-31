@@ -29,7 +29,7 @@
     <div class="result">
         <h2>⚡ Results</h2>
         <p><b>Original:</b> {{ result.original }}</p>
-        <p><b>Cracked:</b> {{ result.cracked }}</p>
+        <p><b>Cracked:</b> {{ result.cracked if result.cracked else "Not found" }}</p>
         <p><b>Entropy:</b> {{ result.entropy }}</p>
         <p><b>Strength:</b> {{ result.strength }}</p>
 
