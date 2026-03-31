@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Attack Simulator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Password Attack Dashboard</h1>
+
+    <form method="POST">
+        <input type="text" name="password" placeholder="Enter password..." required>
+        <button type="submit">Start Attack</button>
+    </form>
+
+    <!-- Progress Bar -->
+    <div class="progress-box">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Animation Output -->
+    <div id="attack-log"></div>
+
+    {% if result %}
+    <div class="result">
+        <h2>⚡ Results</h2>
+        <p><b>Original:</b> {{ result.original }}</p>
+        <p><b>Cracked:</b> {{ result.cracked }}</p>
+        <p><b>Entropy:</b> {{ result.entropy }}</p>
+        <p><b>Strength:</b> {{ result.strength }}</p>
+
+        <!-- Graph -->
+        <canvas id="strengthChart"></canvas>
+    </div>
+
+    <script>
+        const entropyValue = parseFloat({result,entropy});
+        const strengthValue = entropyValue > 50 ? 3 : entropyValue > 28 ? 2 : 1;
+
+        const ctx = document.getElementById('strengthChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Weak', 'Moderate', 'Strong'],
+                datasets: [{
+                    label: 'Password Strength Level',
+                    data: [
+                        strengthValue === 1 ? 1 : 0,
+                        strengthValue === 2 ? 1 : 0,
+                        strengthValue === 3 ? 1 : 0
+                    ]
+                }]
+            }
+        });
+    </script>
+    {% endif %}
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+User: admin
+Cracked Password: admin123
+Entropy: 41.36
+Strength: Moderate
+----------------------------------------
+User: user1
+Cracked Password: hello123
+Entropy: 41.36
+Strength: Moderate
+----------------------------------------
